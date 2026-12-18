@@ -1,0 +1,41 @@
+blk.0.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.1.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.2.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.4.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.5.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.6.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.8.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.9.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.10.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.12.ssm_a: 2 of 16 values differ, max 1 ULP
+blk.13.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.14.ssm_a: 2 of 16 values differ, max 1 ULP
+blk.16.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.17.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.18.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.20.ssm_a: 1 of 16 values differ, max 1 ULP
+blk.21.ssm_a: 0 of 16 values differ, max 0 ULP
+blk.22.ssm_a: 0 of 16 values differ, max 0 ULP
+total differing values: 11
+2.6.0+cpu    NO AVX  torch: publisher 9/18 layers, ours 18/18
+2.6.0+cpu    NO AVX  f64  : publisher 15/18 layers, ours 8/18
+2.6.0+cpu    AVX2    torch: publisher 9/18 layers, ours 18/18
+2.6.0+cpu    AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.5.1+cpu    AVX2    torch: publisher 9/18 layers, ours 18/18
+2.5.1+cpu    AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.7.1+cpu    AVX2    torch: publisher 9/18 layers, ours 18/18
+2.7.1+cpu    AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.8.0+cpu    AVX2    torch: publisher 9/18 layers, ours 18/18
+2.8.0+cpu    AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.9.1+cpu    AVX2    torch: publisher 9/18 layers, ours 18/18
+2.9.1+cpu    AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.10.0+cpu   AVX2    torch: publisher 9/18 layers, ours 18/18
+2.10.0+cpu   AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.11.0+cpu   AVX2    torch: publisher 9/18 layers, ours 18/18
+2.11.0+cpu   AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.12.1+cpu   AVX2    torch: publisher 9/18 layers, ours 18/18
+2.12.1+cpu   AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.14.1+cpu   AVX2    torch: publisher 9/18 layers, ours 18/18
+2.14.1+cpu   AVX2    f64  : publisher 15/18 layers, ours 8/18
+2.16.0+cpu   AVX2    torch: publisher 9/18 layers, ours 18/18
+2.16.0+cpu   AVX2    f64  : publisher 15/18 layers, ours 8/18

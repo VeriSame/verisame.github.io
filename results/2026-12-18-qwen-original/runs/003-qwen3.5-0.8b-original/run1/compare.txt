@@ -1,0 +1,15 @@
+published  ad1549eedc613064971dcbbbfab6c9b7990984d1c9ab38f792c6f2ec1207bbc2  1557662528 bytes
+rebuilt    0725dd436546a8e3cefd6b1841e13262c5ee32c98ec30747e98e508fca6a5565  1557662528 bytes
+tensors    326/335 identical
+  DIFFERS  blk.1.ssm_a: sha256
+  DIFFERS  blk.12.ssm_a: sha256
+  DIFFERS  blk.13.ssm_a: sha256
+  DIFFERS  blk.14.ssm_a: sha256
+  DIFFERS  blk.18.ssm_a: sha256
+  DIFFERS  blk.20.ssm_a: sha256
+  DIFFERS  blk.4.ssm_a: sha256
+  DIFFERS  blk.5.ssm_a: sha256
+  DIFFERS  blk.8.ssm_a: sha256
+metadata   42/42 identical
+layout     identical
+RESULT     NO MATCH
