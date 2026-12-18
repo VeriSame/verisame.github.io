@@ -140,4 +140,4 @@ My local folder paths in the logs and recordings were replaced with `<project>`.
 
 ## Licence
 
-The scripts are licensed under the [Apache License 2.0](LICENSE). This text and the results are licensed under [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). © 2026 Daniel Andrei R. Garcia.
+The scripts are licensed under the [Apache License 2.0](LICENSE.txt). This text and the results are licensed under [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). © 2026 Daniel Andrei R. Garcia.
