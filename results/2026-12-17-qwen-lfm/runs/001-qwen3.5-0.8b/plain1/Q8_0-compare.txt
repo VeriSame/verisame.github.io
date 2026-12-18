@@ -1,0 +1,30 @@
+published  7182e2362766bb9569209bbc24cf1a4cdfbb8ab161babdb2080c84fa62c08c2f  835325024 bytes
+rebuilt    ab620aa9915dfe16c664ce7892c902b99bfe7e52fb47eb6908a6de8e508fec49  833592416 bytes
+tensors    299/335 identical
+  DIFFERS  blk.0.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.0.ssm_beta.weight: type, sha256
+  DIFFERS  blk.1.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.1.ssm_beta.weight: type, sha256
+  DIFFERS  blk.10.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.10.ssm_beta.weight: type, sha256
+  DIFFERS  blk.12.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.12.ssm_beta.weight: type, sha256
+  DIFFERS  blk.13.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.13.ssm_beta.weight: type, sha256
+  DIFFERS  blk.14.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.14.ssm_beta.weight: type, sha256
+  DIFFERS  blk.16.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.16.ssm_beta.weight: type, sha256
+  DIFFERS  blk.17.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.17.ssm_beta.weight: type, sha256
+  DIFFERS  blk.18.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.18.ssm_beta.weight: type, sha256
+  DIFFERS  blk.2.ssm_alpha.weight: type, sha256
+  DIFFERS  blk.2.ssm_beta.weight: type, sha256
+  ... and 16 more
+metadata   46/46 identical
+layout     different
+  DIFFERS  position of 324 tensors, first blk.0.ssm_beta.weight
+    published: 290861120
+    rebuilt:   290812992
+RESULT     NO MATCH

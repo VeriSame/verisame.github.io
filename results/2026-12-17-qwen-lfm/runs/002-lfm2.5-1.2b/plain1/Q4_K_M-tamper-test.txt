@@ -1,0 +1,8 @@
+changed one bit in tensor token_embd.weight, at file byte 57436512
+published  baaf531531f397456e46b89554fd66f30ec84b57d5b0cfd6365785cd3db12a97  730895712 bytes
+rebuilt    3b2d52a8f30447a602e2337a7edad9e1ee2da9070dce91b2f9bfc8b13dd98033  730895712 bytes
+tensors    147/148 identical
+  DIFFERS  token_embd.weight: sha256
+metadata   43/43 identical
+layout     identical
+RESULT     NO MATCH

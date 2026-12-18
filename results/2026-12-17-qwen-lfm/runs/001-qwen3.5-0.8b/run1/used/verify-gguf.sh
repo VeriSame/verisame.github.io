@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# Rebuild a published GGUF file from its stated inputs, and compare the two.
+#
+#   verify-gguf.sh setup   MODEL               download files, build llama.cpp, read the recipes
+#   verify-gguf.sh rebuild MODEL RUN METHOD    rebuild and compare; METHOD is "recipe" or "plain"
+#   verify-gguf.sh test    MODEL RUN           change one bit in our file; the checker must notice
+#   verify-gguf.sh same    MODEL RUN1 RUN2     check that two of our own runs gave the same files
+#
+# MODEL is a settings file in models/, without ".conf". RUN is a new name you choose, such as run1.
+#   recipe = use the compression types read from the published file
+#   plain  = use only llama.cpp's standard settings
+#
+# Exit codes of "rebuild" (the worst result of all its files):
+#   0 whole file matches   3 only tensors match   1 a tensor differs   2 error, no verdict
+set -euo pipefail
+
+PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CHECKER="$PROJECT/tools/ggufcheck.py"
+# Podman gets its own private storage here, separate from the images and containers of any other work.
+RUNTIME="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/verisame"
+PODMAN=(podman --cgroup-manager=cgroupfs --root "$PROJECT/.podman/storage"
+        --runroot "$RUNTIME/run" --tmpdir "$RUNTIME/tmp")
+LOW=(nice -n 19 ionice -c 3)   # low priority, so that other programs stay responsive
+
+die() { echo "ERROR: $*" >&2; exit 2; }
+usage() { sed -n '2,14s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"; exit 2; }
+
+check_hashes() { ( cd "$WORK" && sha256sum --check --quiet SHA256SUMS ); }
+
+setup() {
+  local hash path q fma
+  mkdir -p "$WORK"/{inputs,published,recipes,image}
+  rm -f "$WORK/image/id.txt"   # no rebuild can start until this setup has finished
+  printf '%s\n' "$SHA256SUMS" > "$WORK/SHA256SUMS"
+
+  echo "== 1/3 Download and check the files"
+  while read -r hash path; do
+    if [ -e "$WORK/$path" ] && echo "$hash  $WORK/$path" | sha256sum --check --status; then
+      echo "$path: already here"; continue
+    fi
+    curl --fail --location --proto '=https' --continue-at - --output "$WORK/$path" \
+      "https://huggingface.co/$REPO/resolve/$REVISION/${path##*/}" || die "download failed: $path"
+  done < "$WORK/SHA256SUMS"
+  check_hashes || die "wrong hash: delete the file named above and run setup again"
+  echo "all hashes OK"
+
+  echo "== 2/3 Build llama.cpp $LLAMA_TAG in a container"
+  mkdir -p "$WORK/image/empty"
+  "${LOW[@]}" "${PODMAN[@]}" build --build-arg "LLAMA_COMMIT=$LLAMA_COMMIT" --iidfile "$WORK/image/id.new" \
+    --tag "localhost/gguf-rebuild:$LLAMA_TAG" --file "$PROJECT/Containerfile" "$WORK/image/empty" 2>&1 \
+    | tee "$WORK/image/build.log" || die "image build failed, see $WORK/image/build.log"
+  "${PODMAN[@]}" run --rm --pull=never --network=none "$(cat "$WORK/image/id.new")" cat /environment.txt \
+    > "$WORK/image/environment.txt" || die "could not read the build details"
+  grep -qxF "llama.cpp commit: $LLAMA_COMMIT" "$WORK/image/environment.txt" || die "wrong llama.cpp commit"
+  fma="$(sed -n 's/^fused multiply-add instructions: //p' "$WORK/image/environment.txt")"
+  [ "$fma" = 0 ] || die "fused multiply-add instructions: '$fma', expected 0. Other PCs may round differently"
+
+  echo "== 3/3 Read the recipes from the published files"
+  for q in $QUANTS; do
+    python3 "$CHECKER" recipe "$WORK/published/$NAME-$q.gguf" "$WORK/recipes/$q.txt" || die "no recipe for $q"
+  done
+  mv "$WORK/image/id.new" "$WORK/image/id.txt"
+  echo "SETUP DONE"
+}
+
+rebuild() {
+  local run="$1" method="$2" dir="$WORK/$1" worst=0 image q file log code args line
+  [[ "$run" =~ ^[a-z0-9][a-z0-9-]*$ ]] || die "RUN may only have small letters, numbers and dashes"
+  [[ "$method" == recipe || "$method" == plain ]] || die "METHOD must be recipe or plain"
+  [ -s "$WORK/image/id.txt" ] || die "run setup first"
+  check_hashes || die "a downloaded file has changed"
+  mkdir "$dir" 2>/dev/null || die "$run already exists. Old results are never overwritten: choose a new name"
+
+  # Keep exactly what was used, so that this run can be repeated later.
+  image="$(cat "$WORK/image/id.txt")"
+  mkdir "$dir/used"
+  cp "${BASH_SOURCE[0]}" "$CHECKER" "$CONF" "$PROJECT/Containerfile" "$WORK/image/environment.txt" "$dir/used/"
+  { echo "method: $method"; echo "image: $image"; date --utc '+started: %F %T UTC'
+    grep -m1 'model name' /proc/cpuinfo; grep -m1 '^flags' /proc/cpuinfo; } > "$dir/used/run.txt"
+
+  for q in $QUANTS; do
+    file="$NAME-$q.gguf"; log="$dir/$q-rebuild.log"; code=0; args=()
+    if [ "$method" = recipe ]; then
+      cp "$WORK/recipes/$q.txt" "$dir/used/recipe-$q.txt"
+      while read -r line; do args+=(--tensor-type "$line"); done < "$WORK/recipes/$q.txt"
+      [ "${#args[@]}" -gt 0 ] || die "the recipe for $q is empty"
+    fi
+    echo "== $run $q: rebuilding ($method)"
+    # No network. The container sees the inputs, but never the published files.
+    "${LOW[@]}" "${PODMAN[@]}" run --rm --pull=never --network=none --read-only --cap-drop=all \
+      --security-opt=no-new-privileges --tmpfs /tmp \
+      --volume "$WORK/inputs:$MODEL_DIR:ro" --volume "$dir:/out" "$image" \
+      /src/build/bin/llama-quantize --imatrix "$MODEL_DIR/$NAME-imatrix.gguf" "${args[@]}" \
+      "$MODEL_DIR/$NAME-bf16.gguf" "/out/$file" "$q" > "$log" 2>&1 || code=$?
+    if [ "$code" -ne 0 ] || [ ! -s "$dir/$file" ]; then
+      [ ! -e "$dir/$file" ] || mv "$dir/$file" "$dir/$file.failed"
+      echo "$run $q: REBUILD FAILED (exit $code), see $log"; worst=2; continue
+    fi
+    python3 "$CHECKER" compare "$WORK/published/$file" "$dir/$file" 2>&1 | tee "$dir/$q-compare.txt" || code=$?
+    [[ "$code" =~ ^[0123]$ ]] || code=2   # the checker was stopped or crashed: an error, not a verdict
+    case "$worst$code" in   # keep the worst result: 2, then 1, then 3, then 0
+      *2*) worst=2 ;; *1*) worst=1 ;; *3*) worst=3 ;;
+    esac
+  done
+  return "$worst"
+}
+
+tamper_test() {
+  local dir="$WORK/$1" q ours copy code
+  for q in $QUANTS; do
+    ours="$dir/$NAME-$q.gguf"; copy="$dir/$NAME-$q.tampered.gguf"; code=0
+    [ -s "$ours" ] || die "$1 has no rebuilt $q file"
+    { python3 "$CHECKER" tamper "$ours" "$copy" || exit 2
+      python3 "$CHECKER" compare "$ours" "$copy"; } 2>&1 | tee "$dir/$q-tamper-test.txt" || code=$?
+    rm -f "$copy"
+    [ "$code" -eq 1 ] || die "TEST FAILED for $q (exit $code): do not trust the checker"
+    echo "$q: TEST PASSED, the change was noticed"
+  done
+}
+
+same() {
+  local q bad=0
+  for q in $QUANTS; do
+    sha256sum "$WORK/$1/$NAME-$q.gguf" "$WORK/$2/$NAME-$q.gguf" || die "a rebuilt $q file is missing"
+    if cmp --silent "$WORK/$1/$NAME-$q.gguf" "$WORK/$2/$NAME-$q.gguf"; then echo "$q: SAME"
+    else echo "$q: DIFFERENT, our own process is not repeatable yet"; bad=1; fi
+  done
+  return "$bad"
+}
+
+[ $# -ge 2 ] || usage
+[[ "$2" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || die "bad MODEL name"
+CONF="$PROJECT/models/$2.conf"
+[ -f "$CONF" ] || die "no settings file: $CONF"
+# shellcheck source=/dev/null
+. "$CONF"
+WORK="$PROJECT/runs/$WORK_NAME"
+
+case "$1:$#" in
+  setup:2)   setup ;;
+  rebuild:4) rebuild "$3" "$4" ;;
+  test:3)    tamper_test "$3" ;;
+  same:4)    same "$3" "$4" ;;
+  *)         usage ;;
+esac

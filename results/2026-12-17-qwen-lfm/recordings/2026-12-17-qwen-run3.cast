@@ -1,0 +1,5 @@
+{"version": 2, "width": 101, "height": 53, "timestamp": 1797511725, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[9.866089, "o", "== run3 Q8_0: rebuilding (recipe)\r\n"]
+[44.994771, "o", "published  7182e2362766bb9569209bbc24cf1a4cdfbb8ab161babdb2080c84fa62c08c2f  835325024 bytes\r\nrebuilt    7182e2362766bb9569209bbc24cf1a4cdfbb8ab161babdb2080c84fa62c08c2f  835325024 bytes\r\ntensors    335/335 identical\r\nmetadata   46/46 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]
+[46.281932, "o", "== run3 Q4_K_M: rebuilding (recipe)\r\n"]
+[104.307463, "o", "published  fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526  579615840 bytes\r\nrebuilt    fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526  579615840 bytes\r\ntensors    335/335 identical\r\nmetadata   46/46 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]

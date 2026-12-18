@@ -1,0 +1,19 @@
+# Builds llama-quantize, the llama.cpp program that shrinks a model, from one exact commit.
+FROM docker.io/library/ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+ARG LLAMA_COMMIT
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ca-certificates cmake g++ gcc git make
+RUN git init -q /src && cd /src \
+ && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp.git "$LLAMA_COMMIT" \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "$LLAMA_COMMIT"
+RUN cd /src && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+      -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF \
+      -DLLAMA_BUILD_UI=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_CURL=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+ && cmake --build build --target llama-quantize -j 4
+# Record what was used. "fused multiply-add instructions" is the floating-point setting.
+RUN { . /etc/os-release; echo "$PRETTY_NAME"; gcc --version | head -1; cmake --version | head -1; \
+      echo "llama.cpp commit: $(git -C /src rev-parse HEAD)"; sha256sum /src/build/bin/llama-quantize; \
+      echo "compile command:"; grep '"command"' /src/build/compile_commands.json | grep 'ggml-quants\.c'; \
+      echo "fused multiply-add instructions: $(objdump -d "$(find /src/build -name 'ggml-quants.c.o')" | grep -c vfmadd)"; \
+      dpkg-query -W; } > /environment.txt

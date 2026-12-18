@@ -1,0 +1,6 @@
+published  baaf531531f397456e46b89554fd66f30ec84b57d5b0cfd6365785cd3db12a97  730895712 bytes
+rebuilt    baaf531531f397456e46b89554fd66f30ec84b57d5b0cfd6365785cd3db12a97  730895712 bytes
+tensors    148/148 identical
+metadata   43/43 identical
+layout     identical
+RESULT     MATCH, whole file

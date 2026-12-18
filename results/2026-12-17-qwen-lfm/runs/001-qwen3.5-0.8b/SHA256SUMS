@@ -1,0 +1,4 @@
+ad1549eedc613064971dcbbbfab6c9b7990984d1c9ab38f792c6f2ec1207bbc2  inputs/Qwen_Qwen3.5-0.8B-bf16.gguf
+e79b46b28c107fcdc0e39711075099f64738c00721120b11f30fc9a3d65322df  inputs/Qwen_Qwen3.5-0.8B-imatrix.gguf
+7182e2362766bb9569209bbc24cf1a4cdfbb8ab161babdb2080c84fa62c08c2f  published/Qwen_Qwen3.5-0.8B-Q8_0.gguf
+fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526  published/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf
