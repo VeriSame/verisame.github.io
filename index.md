@@ -1,5 +1,5 @@
 ---
-title: Verisame
+title: VeriSame
 ---
 <h1><img src="assets/verisame-logo.png" alt="VeriSame: AI supply chain security" width="420"></h1>
 
