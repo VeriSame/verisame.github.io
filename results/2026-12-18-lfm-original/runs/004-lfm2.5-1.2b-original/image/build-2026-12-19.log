@@ -1,0 +1,19 @@
+STEP 1/6: FROM docker.io/library/ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+STEP 2/6: ARG LLAMA_COMMIT
+--> Using cache a2cc1467574e4381d864d52c1266e947b159596b1ba125b853e5603f7307e20d
+--> a2cc1467574e
+STEP 3/6: RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends     ca-certificates git python3 python3-venv
+--> Using cache f53b79592bbc6be67e731406435e58ee6f6558e6178c779000a53b615d73d3b8
+--> f53b79592bbc
+STEP 4/6: RUN git init -q /src && cd /src  && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp.git "$LLAMA_COMMIT"  && git checkout -q FETCH_HEAD  && test "$(git rev-parse HEAD)" = "$LLAMA_COMMIT"
+--> Using cache f086c241bbdb07f5aeb7ee76cd0e8de38b48b91d922c157c2984133fb21ae6b9
+--> f086c241bbdb
+STEP 5/6: RUN python3 -m venv /venv  && /venv/bin/pip install --no-cache-dir -r /src/requirements/requirements-convert_hf_to_gguf.txt
+--> Using cache 78d8014d6296a179fa319a9283eca12f8f2652ce21c9056f2d063b5ccc862b1b
+--> 78d8014d6296
+STEP 6/6: RUN { . /etc/os-release; echo "$PRETTY_NAME"; /venv/bin/python --version;       echo "llama.cpp commit: $(git -C /src rev-parse HEAD)";       echo "converter sha256: $(sha256sum /src/convert_hf_to_gguf.py | cut -d' ' -f1)";       echo "pip packages:"; /venv/bin/pip freeze; } > /environment.txt
+--> Using cache a7668c890ff836d6a48c99e8eba5ebf08cd480d43fe2fc72f67a9b65b3544d15
+COMMIT localhost/gguf-convert:b7610
+--> a7668c890ff8
+Successfully tagged localhost/gguf-convert:b7610
+a7668c890ff836d6a48c99e8eba5ebf08cd480d43fe2fc72f67a9b65b3544d15

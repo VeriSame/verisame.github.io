@@ -1,0 +1,19 @@
+# Builds llama.cpp's converter (convert_hf_to_gguf.py) from one exact commit, with its Python packages.
+# Used by verify-lineage.sh (Run 003): original model -> full-precision GGUF.
+FROM docker.io/library/ubuntu@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+ARG LLAMA_COMMIT
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ca-certificates git python3 python3-venv
+RUN git init -q /src && cd /src \
+ && git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp.git "$LLAMA_COMMIT" \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "$LLAMA_COMMIT"
+# The packages llama.cpp lists for this converter, at this commit. The converter uses the gguf library
+# from the same commit (gguf-py), not the one pip installs.
+RUN python3 -m venv /venv \
+ && /venv/bin/pip install --no-cache-dir -r /src/requirements/requirements-convert_hf_to_gguf.txt
+# Record what was used.
+RUN { . /etc/os-release; echo "$PRETTY_NAME"; /venv/bin/python --version; \
+      echo "llama.cpp commit: $(git -C /src rev-parse HEAD)"; \
+      echo "converter sha256: $(sha256sum /src/convert_hf_to_gguf.py | cut -d' ' -f1)"; \
+      echo "pip packages:"; /venv/bin/pip freeze; } > /environment.txt

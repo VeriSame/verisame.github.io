@@ -62,7 +62,7 @@ I have asked the publisher to confirm both details.
 
 ## What this does not prove
 
-- That bartowski's full-precision files came from the original models. For Qwen I checked this on 18 December: every tensor is identical except 9 calculated ones, which differ only by rounding ([details](../2026-12-18-qwen-original/)). The LFM file has not been checked.
+- That bartowski's full-precision files came from the original models. I checked both on 18 December. Qwen: every tensor is identical except 9 calculated ones, which differ only by rounding ([details](../2026-12-18-qwen-original/)). LFM: the whole file matched byte for byte ([details](../2026-12-18-lfm-original/)).
 - That nobody changed the files on Hugging Face. Anyone with access to the repository could upload or replace a file, and this check cannot tell who did.
 - That the models are safe, or how they were trained.
 - That the same match would happen on another type of processor. I tested x86-64 only.
