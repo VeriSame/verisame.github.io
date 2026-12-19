@@ -52,7 +52,7 @@ Every PyTorch version gave our values on my computer. So the version is not the 
 
 - It does not prove the whole full-precision file came from the original model. 9 tensors differ, even if only by rounding.
 - It does not show which processor or software bartowski used. The cause above is the most likely one, not a confirmed one.
-- It covers one model, Qwen3.5-0.8B. The LFM2.5 file has not been checked this way.
+- It covers one model, Qwen3.5-0.8B. LFM2.5-1.2B-Instruct was checked the same way on 18 December and matched byte for byte ([details](../2026-12-18-lfm-original/)).
 - I tried one converter version and one revision of Qwen's model. I did not test other llama.cpp commits or other revisions, even though 326 identical tensors suggest the same conversion.
 - That nobody changed the files on Hugging Face, or that the model is safe.
 
