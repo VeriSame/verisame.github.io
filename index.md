@@ -1,4 +1,4 @@
-# Verisame
+<h1><img src="assets/verisame-logo.png" alt="VeriSame: AI supply chain security" width="420"></h1>
 
 Independent checks that the AI model file you download can be rebuilt from its published inputs, and traced back to the original model.
 
