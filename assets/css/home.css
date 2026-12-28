@@ -1,18 +1,3 @@
-@font-face {
-  font-family: "Ubuntu Sans VeriSame";
-  src: url("../fonts/ubuntu-sans-verisame.woff2") format("woff2");
-  font-weight: 300 700;
-  font-display: swap;
-}
-:root {
-  --navy: #14264a;
-  --teal: #0f9cc0;
-  --teal-text: #0a6f8c;
-  --orange: #e8590c;
-  --orange-text: #b13f00;
-  --muted: #52628a;
-  --tint: #eaf3f8;
-}
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--navy); background: #fff; font: 400 1.0625rem/1.5 "Ubuntu Sans VeriSame", "Ubuntu Sans", Ubuntu, system-ui, sans-serif; }
@@ -21,16 +6,6 @@ ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 a:hover { color: var(--teal-text); }
 a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-.wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; }
-
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: 1.75rem; }
-.logo img { display: block; width: 300px; height: auto; margin-left: -18px; }
-nav { display: flex; gap: 2.25rem; }
-nav a { font-weight: 500; text-decoration-color: transparent; padding-block: .5rem; }
-nav a:hover { text-decoration-color: var(--teal); }
-
 h1 { max-width: 16em; font-size: clamp(2.3rem, 5.2vw, 4.25rem); font-weight: 700; line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
 h2 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -.01em; }
 .intro { padding-block: 2.5rem 3rem; }
@@ -84,10 +59,6 @@ dd .matched { color: var(--teal-text); }
   .verdict { max-width: 11rem; }
 }
 @media (max-width: 640px) {
-  .wrap { width: calc(100% - 2.25rem); }
-  .top { padding-top: 1rem; }
-  .logo img { width: 230px; margin-left: -14px; }
-  nav { gap: 1.5rem; }
   .intro { padding-block: 1.75rem 2.25rem; }
   .lead { font-size: 1.15rem; }
   .demo .chart { height: 150px; }

@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
 <link rel="preload" href="{{ '/assets/fonts/ubuntu-sans-verisame.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}?v={{ site.github.build_revision }}">
 <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.github.build_revision }}">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-<a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/verisame-logo.png' | relative_url }}" alt="VeriSame: AI supply chain security" width="824" height="316"></a>
-<nav aria-label="Main"><a href="#files">Files checked</a><a href="#write-ups">Write-ups</a><a href="{{ '/about' | relative_url }}">About</a></nav>
-</header>
+{% include header.html %}
 <main id="main">
 {{ content }}
 </main>

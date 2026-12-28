@@ -1,0 +1,39 @@
+/* The header shared by every page. */
+@font-face {
+  font-family: "Ubuntu Sans VeriSame";
+  src: url("../fonts/ubuntu-sans-verisame.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --navy: #14264a;
+  --teal: #0f9cc0;
+  --teal-text: #0a6f8c;
+  --orange: #e8590c;
+  --orange-text: #b13f00;
+  --muted: #52628a;
+  --tint: #eaf3f8;
+}
+.top *, .wrap { box-sizing: border-box; }
+.wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; }
+
+.top { color: var(--navy); font: 400 1.0625rem/1.5 "Ubuntu Sans VeriSame", "Ubuntu Sans", Ubuntu, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: 1.75rem; }
+.top a { color: inherit; text-decoration: underline transparent 2px; text-underline-offset: 3px; }
+.top a:hover { color: var(--teal-text); }
+.top a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.logo img { display: block; width: 300px; height: auto; margin-left: -18px; }
+.top nav { display: flex; gap: 2.25rem; }
+.top nav a { font-weight: 500; text-decoration-color: transparent; padding-block: .5rem; }
+.top nav a:hover { text-decoration-color: var(--teal); }
+
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 2.25rem); }
+  .top { padding-top: 1rem; }
+  .logo img { width: 230px; margin-left: -14px; }
+  .top nav { gap: 1.5rem; }
+}
+
+/* Text pages: same left edge as the logo, at a readable width. */
+.page { max-width: 1012px; }
