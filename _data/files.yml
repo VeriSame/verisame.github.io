@@ -1,9 +1,12 @@
 # One entry per checked file, in the order shown on the home page. "chart" names a file in _data/tensors/.
+# result: matched (whole file), tensors (only the tensors match) or different.
 - model: Qwen3.5-0.8B
   type: Q8_0
   publisher: bartowski
   size: 0.84 GB
   tensors: 335
+  tensors_same: 335
+  result: matched
   chart: qwen3.5-0.8b-q8-0
   url: https://huggingface.co/bartowski/Qwen_Qwen3.5-0.8B-GGUF/blob/f36b1ea49a332ede8fe5f389bbf5b3575ef71f48/Qwen_Qwen3.5-0.8B-Q8_0.gguf
   sha256: 7182e2362766bb9569209bbc24cf1a4cdfbb8ab161babdb2080c84fa62c08c2f
@@ -20,6 +23,8 @@
   publisher: bartowski
   size: 0.58 GB
   tensors: 335
+  tensors_same: 335
+  result: matched
   chart: qwen3.5-0.8b-q4-k-m
   url: https://huggingface.co/bartowski/Qwen_Qwen3.5-0.8B-GGUF/blob/f36b1ea49a332ede8fe5f389bbf5b3575ef71f48/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf
   sha256: fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526
@@ -36,6 +41,8 @@
   publisher: bartowski
   size: 1.25 GB
   tensors: 148
+  tensors_same: 148
+  result: matched
   chart: lfm2.5-1.2b-instruct-q8-0
   url: https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/blob/f340a9ed70277b23c0644107e7f7145ddf4d16ef/LiquidAI_LFM2.5-1.2B-Instruct-Q8_0.gguf
   sha256: 85d94fbe158d173444ad2b95c4c90845784ec04a0c918190aa029e3c4fc2e42f
@@ -53,6 +60,8 @@
   publisher: bartowski
   size: 0.73 GB
   tensors: 148
+  tensors_same: 148
+  result: matched
   chart: lfm2.5-1.2b-instruct-q4-k-m
   url: https://huggingface.co/bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF/blob/f340a9ed70277b23c0644107e7f7145ddf4d16ef/LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_M.gguf
   sha256: baaf531531f397456e46b89554fd66f30ec84b57d5b0cfd6365785cd3db12a97

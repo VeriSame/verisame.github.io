@@ -36,6 +36,12 @@ I converted Qwen's original model with llama.cpp's own converter and compared th
 
 **The 9 tensors that differ** are `ssm_a` tensors. The file has 18 of them, one per linear-attention layer: 9 are identical and 9 differ. The converter does not copy these: it calculates them from the original model as `-exp(A_log)`, 16 numbers per layer. The other 317 tensors are identical too, including those the converter reorders or adjusts, such as norm weights it adds 1 to.
 
+## Watch it run
+
+A terminal recording, with long pauses shortened to 2 seconds.
+
+[Setup, both conversions and the check that they are the same](recordings/2026-12-18-run003-lineage.cast)
+
 ## Why the 11 numbers differ
 
 The same original number always gives the same slightly different result, and nothing else in the file is affected. That points to how the value is computed on this machine. I tested this in `runs/003-qwen3.5-0.8b-original/exp-check/`:

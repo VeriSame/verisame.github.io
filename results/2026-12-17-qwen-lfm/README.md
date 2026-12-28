@@ -28,6 +28,16 @@ I rebuilt four compressed model files from the inputs their publisher, bartowski
 
 I rebuilt each Qwen file three times and each LFM file twice, and got the same bytes every time. I compared every byte and set no differences aside.
 
+## Watch it run
+
+Terminal recordings, with long pauses shortened to 2 seconds.
+
+[LFM2.5-1.2B-Instruct, run 1: download, build and rebuild](recordings/2026-12-17-lfm-plain1.cast)
+
+[LFM2.5-1.2B-Instruct: one-bit test, then run 2 and the check that both runs are the same](recordings/2026-12-17-lfm-plain2.cast)
+
+[Qwen3.5-0.8B, run 3: rebuild with the recipe](recordings/2026-12-17-qwen-run3.cast)
+
 ## What is recorded and what is in the logs
 
 Every run wrote its own logs, which are in `runs/`. Three runs were also recorded as terminal sessions, in `recordings/`. The recordings show the output of each step, not the commands typed.

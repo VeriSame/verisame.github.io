@@ -1,0 +1,10 @@
+# Write-ups listed on the home page, in this order.
+- title: "Two GGUF models rebuilt: Qwen3.5-0.8B and LFM2.5-1.2B-Instruct"
+  url: results/2026-12-17-qwen-lfm/
+  text: 17 December 2026. All four files matched byte for byte.
+- title: "Back to the original model: Qwen3.5-0.8B"
+  url: results/2026-12-18-qwen-original/
+  text: 18 December 2026. All tensors identical except 9 calculated ones, which differ only by rounding.
+- title: "Back to the original model: LFM2.5-1.2B-Instruct"
+  url: results/2026-12-18-lfm-original/
+  text: 18 December 2026, published 19 December. The whole file matched byte for byte.

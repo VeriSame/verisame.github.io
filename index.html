@@ -20,7 +20,8 @@ description: Independent checks that AI model files can be rebuilt from their pu
 
 <section class="wrap files" id="files" aria-labelledby="files-title">
 <h2 id="files-title">Files checked</h2>
-<p>Four files so far, all from one publisher. Each check is answered for that file only. Bar height shows tensor size on a compressed scale, and the tallest bar in each chart is cut short.</p>
+{% assign publishers = site.data.files | map: "publisher" | uniq %}{% assign words = "Zero,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten" | split: "," %}{% assign n = site.data.files.size %}
+<p>{% if n <= 10 %}{{ words[n] }}{% else %}{{ n }}{% endif %} files so far, {% if publishers.size == 1 %}all from one publisher{% else %}from {{ publishers.size }} publishers{% endif %}. Each check is answered for that file only. Bar height shows tensor size on a compressed scale, and the tallest bar in each chart is cut short.</p>
 {% for f in site.data.files %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}
 <article>
 <div class="name">
@@ -29,14 +30,20 @@ description: Independent checks that AI model files can be rebuilt from their pu
 </div>
 <div class="picture">
 {% include {{ chart }} %}
-<p class="hash">Both files have SHA-256 <span>{{ f.sha256 }}</span></p>
+{% if f.result == "matched" %}<p class="hash">Both files have SHA-256 <span>{{ f.sha256 }}</span></p>
+{% else %}<p class="hash">Published file: SHA-256 <span>{{ f.sha256 }}</span></p>
+<p class="hash">Our rebuild: SHA-256 <span>{{ f.rebuilt_sha256 }}</span></p>
+{% if f.other_differences %}<p class="hash">Also different: {{ f.other_differences | escape }}</p>{% endif %}{% endif %}
 </div>
 <div class="verdict">
-<p class="matched">Matched</p>
-<p>byte for byte, {{ f.tensors }} of {{ f.tensors }} tensors, {{ f.rebuilt }} (<a href="{{ f.rebuilt_details }}">details</a>)</p>
+{% if f.result == "matched" %}<p class="matched">Matched</p>
+<p>byte for byte, {% elsif f.result == "tensors" %}<p class="differs">Not a full match</p>
+<p>the tensors match but the file differs, {% else %}<p class="differs">Different</p>
+<p>{% endif %}{{ f.tensors_same }} of {{ f.tensors }} tensors{% unless f.result == "matched" %} the same{% endunless %}, {{ f.rebuilt }} (<a href="{{ f.rebuilt_details }}">details</a>)</p>
+{% if f.review == "awaiting" %}<p class="review">Awaiting review</p>{% endif %}
 </div>
 <dl>
-<div><dt>Traced to the original model</dt><dd><strong class="{{ f.original }}">{{ f.original_text }}</strong>, {{ f.original_date }} (<a href="{{ f.original_details }}">details</a>)</dd></div>
+<div><dt>Traced to the original model</dt><dd><strong class="{{ f.original }}">{{ f.original_text }}</strong>{% if f.original_date %}, {{ f.original_date }}{% endif %}{% if f.original_details %} (<a href="{{ f.original_details }}">details</a>){% endif %}</dd></div>
 <div><dt>What the publisher discloses</dt><dd>{{ f.disclosed }}</dd></div>
 <div><dt>Not disclosed, read from the file itself</dt><dd>{{ f.not_disclosed }}{% if f.not_needed %} <span class="aside">({{ f.not_needed }} were not needed)</span>{% endif %}</dd></div>
 </dl>
@@ -58,9 +65,7 @@ description: Independent checks that AI model files can be rebuilt from their pu
 <section class="wrap writeups" id="write-ups" aria-labelledby="writeups-title">
 <h2 id="writeups-title">Write-ups</h2>
 <ul>
-<li><a href="results/2026-12-17-qwen-lfm/">Two GGUF models rebuilt: Qwen3.5-0.8B and LFM2.5-1.2B-Instruct</a><p>17 December 2026. All four files matched byte for byte.</p></li>
-<li><a href="results/2026-12-18-qwen-original/">Back to the original model: Qwen3.5-0.8B</a><p>18 December 2026. All tensors identical except 9 calculated ones, which differ only by rounding.</p></li>
-<li><a href="results/2026-12-18-lfm-original/">Back to the original model: LFM2.5-1.2B-Instruct</a><p>18 December 2026, published 19 December. The whole file matched byte for byte.</p></li>
-</ul>
+{% for w in site.data.writeups %}<li><a href="{{ w.url }}">{{ w.title }}</a><p>{{ w.text }}</p></li>
+{% endfor %}</ul>
 <p class="end">Every result is published with its scripts, logs and hashes, so anyone can repeat the check.</p>
 </section>

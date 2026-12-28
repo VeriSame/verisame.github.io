@@ -32,6 +32,12 @@ I converted Liquid AI's original model with llama.cpp's own converter and compar
 
 For Qwen3.5-0.8B, the same check left 11 numbers that differed by one rounding step, in tensors the converter calculates with `exp` ([details](https://verisame.com/results/2026-12-18-qwen-original/)). I read the converter code at commit `c6f0e832da05bd5342e39b0fb1026fcb3b6b8bf2` (b7610). For this model it does no calculation that can round a value. Liquid AI's file stores all 148 tensors in bf16. The converter copies 93 of them unchanged and widens the other 55 from bf16 to f32, which is exact. Ten of those 55, the short-convolution weights (`blk.*.shortconv.conv.weight`), are also reshaped: a dimension of size 1 is dropped, which keeps the same numbers in the same order. That is the likely reason it matched exactly. This describes that commit only; other versions may convert this model differently.
 
+## Watch it run
+
+A terminal recording, with long pauses shortened to 2 seconds.
+
+[Setup, both conversions and the check that they are the same](recordings/2026-12-19-run004-lfm-lineage.cast)
+
 ## What this does not prove
 
 - That the original model on Liquid AI's repository is what Liquid AI trained. This check starts from their published files.
