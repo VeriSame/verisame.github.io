@@ -1,0 +1,66 @@
+---
+layout: home
+title: VeriSame
+description: Independent checks that AI model files can be rebuilt from their published inputs
+---
+<section class="wrap intro">
+<h1>We rebuild AI model files to see if they come out the same.</h1>
+<p class="lead">VeriSame independently checks that the AI model file you download can be rebuilt from its published inputs, and traces it back to the original model.</p>
+</section>
+
+<section class="demo" aria-labelledby="demo-title">
+<div class="wrap">
+<h2 id="demo-title">How to read a result</h2>
+<p>Each bar is one tensor, a block of the model’s numbers. The published file points up and our rebuild points down. If they match, the two halves mirror each other.</p>
+<p>This one does not match. We rebuilt Qwen3.5-0.8B Q4_K_M without its per-tensor recipe, as a test that had to fail, and 75 of 335 tensors came out different (<a href="results/2026-12-17-qwen-lfm/#tests-that-had-to-fail">details</a>).</p>
+<ul class="key"><li class="k-published">Published file</li><li class="k-same">Our rebuild, same</li><li class="k-different">Our rebuild, different</li></ul>
+{% include charts/qwen3.5-0.8b-q4-k-m-without-recipe.svg %}
+</div>
+</section>
+
+<section class="wrap files" id="files" aria-labelledby="files-title">
+<h2 id="files-title">Files checked</h2>
+<p>Four files so far, all from one publisher. Each check is answered for that file only. Bar height shows tensor size on a compressed scale, and the tallest bar in each chart is cut short.</p>
+{% for f in site.data.files %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}
+<article>
+<div class="name">
+<h3><a href="{{ f.url }}">{{ f.model }} <span>{{ f.type }}</span></a></h3>
+<p>{{ f.publisher }}, {{ f.size }}</p>
+</div>
+<div class="picture">
+{% include {{ chart }} %}
+<p class="hash">Both files have SHA-256 <span>{{ f.sha256 }}</span></p>
+</div>
+<div class="verdict">
+<p class="matched">Matched</p>
+<p>byte for byte, {{ f.tensors }} of {{ f.tensors }} tensors, {{ f.rebuilt }} (<a href="{{ f.rebuilt_details }}">details</a>)</p>
+</div>
+<dl>
+<div><dt>Traced to the original model</dt><dd><strong class="{{ f.original }}">{{ f.original_text }}</strong>, {{ f.original_date }} (<a href="{{ f.original_details }}">details</a>)</dd></div>
+<div><dt>What the publisher discloses</dt><dd>{{ f.disclosed }}</dd></div>
+<div><dt>Not disclosed, read from the file itself</dt><dd>{{ f.not_disclosed }}{% if f.not_needed %} <span class="aside">({{ f.not_needed }} were not needed)</span>{% endif %}</dd></div>
+</dl>
+</article>
+{% endfor %}
+</section>
+
+<section class="wrap notes">
+<div>
+<h2>Why so few files</h2>
+<p>A rebuild needs three published inputs: the full-precision file, the calibration file and the llama.cpp version. On 17 December 2026, only 5 of the 200 most-downloaded GGUF repositories on Hugging Face published all three, and all 5 came from the same publisher.</p>
+</div>
+<div>
+<h2>What a match does not show</h2>
+<p>These checks do not show that a model is safe. For malware, see Hugging Face’s own scan on each file’s page. “Not checked” means no check was made. It is not a pass.</p>
+</div>
+</section>
+
+<section class="wrap writeups" id="write-ups" aria-labelledby="writeups-title">
+<h2 id="writeups-title">Write-ups</h2>
+<ul>
+<li><a href="results/2026-12-17-qwen-lfm/">Two GGUF models rebuilt: Qwen3.5-0.8B and LFM2.5-1.2B-Instruct</a><p>17 December 2026. All four files matched byte for byte.</p></li>
+<li><a href="results/2026-12-18-qwen-original/">Back to the original model: Qwen3.5-0.8B</a><p>18 December 2026. All tensors identical except 9 calculated ones, which differ only by rounding.</p></li>
+<li><a href="results/2026-12-18-lfm-original/">Back to the original model: LFM2.5-1.2B-Instruct</a><p>18 December 2026, published 19 December. The whole file matched byte for byte.</p></li>
+</ul>
+<p class="end">Every result is published with its scripts, logs and hashes, so anyone can repeat the check.</p>
+</section>
