@@ -45,7 +45,7 @@ description: Independent checks that AI model files can be rebuilt from their pu
 <dl>
 <div><dt>Traced to the original model</dt><dd><strong class="{{ f.original }}">{{ f.original_text }}</strong>{% if f.original_date %}, {{ f.original_date }}{% endif %}{% if f.original_details %} (<a href="{{ f.original_details }}">details</a>){% endif %}</dd></div>
 <div><dt>What the publisher discloses</dt><dd>{{ f.disclosed }}</dd></div>
-<div><dt>Not disclosed, read from the file itself</dt><dd>{{ f.not_disclosed }}{% if f.not_needed %} <span class="aside">({{ f.not_needed }} were not needed)</span>{% endif %}</dd></div>
+<div><dt>Not disclosed by the publisher</dt><dd>{{ f.not_disclosed }}{% if f.not_needed %} <span class="aside">({{ f.not_needed }} were not needed)</span>{% endif %}</dd></div>
 </dl>
 </article>
 {% endfor %}
