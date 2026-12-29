@@ -74,3 +74,19 @@
   disclosed: llama.cpp version, full-precision file, calibration file
   not_disclosed: Folder path
   not_needed: per-tensor types
+- model: "NVIDIA-Nemotron-3.5-Bolt-E4B"
+  type: "Q4_K_M"
+  publisher: "bartowski"
+  size: "5.16 GB"
+  tensors: 720
+  tensors_same: 720
+  chart: "nvidia-nemotron-3.5-bolt-e4b-q4-k-m"
+  result: "matched"
+  url: "https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF/blob/7a243bc11b80212594a71d2ecddde5798a43e265/NVIDIA-Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf"
+  sha256: "5f0f982d11bc1408783d13e4440b06e6c1e989024ac26f9a2999cb4c496bedcc"
+  rebuilt: "29 Dec 2026"
+  rebuilt_details: "results/2026-12-29-nvidia-nemotron-3.5-bolt-e4b/"
+  original: "unchecked"
+  original_text: "Not checked"
+  disclosed: "llama.cpp version, full-precision file, calibration file, per-tensor types"
+  not_disclosed: "Folder path"
