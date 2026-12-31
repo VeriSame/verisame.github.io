@@ -14,3 +14,6 @@
 - title: "gemma-3-1b-it: rebuilt from its published inputs"
   url: "results/2026-12-29-gemma-3-1b-it/"
   text: "29 December 2026. 1 of 1 file matched byte for byte."
+- title: "tinyasr-en-ru-uk: rebuilt from its published inputs"
+  url: "results/2026-12-31-tinyasr-en-ru-uk/"
+  text: "31 December 2026. 1 of 1 file matched byte for byte."

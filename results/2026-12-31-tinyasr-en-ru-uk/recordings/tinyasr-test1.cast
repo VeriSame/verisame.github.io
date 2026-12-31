@@ -1,0 +1,4 @@
+{"version": 2, "width": 101, "height": 55, "timestamp": 1798700266, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[0.126806, "o", "changed one bit in tensor decoder.embedding.weight, at file byte 35670592\r\n"]
+[0.684661, "o", "published  fa6d7c140a25c94cab5e18c03753485dd247c9e77c0331978b0a4a6e646ae3ae  42735040 bytes\r\nrebuilt    45f72923a3794bd721c76eb04221d5bdb95cce53f90f227bb7c6b56f180673a3  42735040 bytes\r\ntensors    804/805 identical\r\n  DIFFERS  decoder.embedding.weight: sha256\r\nmetadata   17/17 identical\r\nlayout     identical\r\nRESULT     NO MATCH\r\n"]
+[0.688295, "o", "q4_0: TEST PASSED, the change was noticed\r\n"]

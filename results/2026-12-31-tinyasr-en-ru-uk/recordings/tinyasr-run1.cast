@@ -1,0 +1,3 @@
+{"version": 2, "width": 101, "height": 55, "timestamp": 1798700001, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[1.497345, "o", "== run1 q4_0: converting\r\n"]
+[3.658788, "o", "published  fa6d7c140a25c94cab5e18c03753485dd247c9e77c0331978b0a4a6e646ae3ae  42735040 bytes\r\nrebuilt    fa6d7c140a25c94cab5e18c03753485dd247c9e77c0331978b0a4a6e646ae3ae  42735040 bytes\r\ntensors    805/805 identical\r\nmetadata   17/17 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]
