@@ -1,4 +1,4 @@
-# One entry per checked file, in the order shown on the home page. "chart" names a file in _data/tensors/.
+# One entry per checked file. Add new ones at the end; the home page shows the newest first. "chart" names a file in _data/tensors/.
 # result: matched (whole file), tensors (only the tensors match) or different.
 - model: Qwen3.5-0.8B
   type: Q8_0

@@ -22,7 +22,7 @@ description: Independent checks that AI model files can be rebuilt from their pu
 <h2 id="files-title">Files checked</h2>
 {% assign publishers = site.data.files | map: "publisher" | uniq %}{% assign words = "Zero,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten" | split: "," %}{% assign n = site.data.files.size %}
 <p>{% if n <= 10 %}{{ words[n] }}{% else %}{{ n }}{% endif %} files so far, {% if publishers.size == 1 %}all from one publisher{% else %}from {{ publishers.size }} publishers{% endif %}. Each check is answered for that file only. Bar height shows tensor size on a compressed scale, and the tallest bar in each chart is cut short.</p>
-{% for f in site.data.files %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}
+{% for f in site.data.files reversed %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}
 <article>
 <div class="name">
 <h3><a href="{{ f.url }}">{{ f.model }} <span>{{ f.type }}</span></a></h3>
@@ -65,7 +65,7 @@ description: Independent checks that AI model files can be rebuilt from their pu
 <section class="wrap writeups" id="write-ups" aria-labelledby="writeups-title">
 <h2 id="writeups-title">Write-ups</h2>
 <ul>
-{% for w in site.data.writeups %}<li><a href="{{ w.url }}">{{ w.title }}</a><p>{{ w.text }}</p></li>
+{% for w in site.data.writeups reversed %}<li><a href="{{ w.url }}">{{ w.title }}</a><p>{{ w.text }}</p></li>
 {% endfor %}</ul>
 <p class="end">Every result is published with its scripts, logs and hashes, so anyone can repeat the check.</p>
 </section>

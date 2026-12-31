@@ -1,4 +1,4 @@
-# Write-ups listed on the home page, in this order.
+# Write-ups for the home page. Add new ones at the end; the page shows the newest first.
 - title: "Two GGUF models rebuilt: Qwen3.5-0.8B and LFM2.5-1.2B-Instruct"
   url: results/2026-12-17-qwen-lfm/
   text: 17 December 2026. All four files matched byte for byte.
