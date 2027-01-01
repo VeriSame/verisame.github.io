@@ -1,0 +1,10 @@
+{"version": 2, "width": 101, "height": 53, "timestamp": 1798797560, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[6.994654, "o", "== Convert embeddinggemma-2-BF16.gguf (no network, original mounted read-only)\r\n"]
+[48.074205, "o", "published  68bae29d62fb8c7d23e98d21fd4662753ddd636e6b62b8a70dfe059a9844f216  557950176 bytes\r\nrebuilt    68bae29d62fb8c7d23e98d21fd4662753ddd636e6b62b8a70dfe059a9844f216  557950176 bytes\r\ntensors    413/413 identical\r\nmetadata   46/46 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]
+[48.086302, "o", "RESULT: whole file matches\r\n"]
+[51.573822, "o", "== Convert mmproj-embeddinggemma-2-BF16.gguf (no network, original mounted read-only)\r\n"]
+[94.657129, "o", "published  cc8d7eb30a9984c5128d6b1ccdec7510bfce213dc92a840be0d20e2a62b26bcd  982074816 bytes\r\nrebuilt    cc8d7eb30a9984c5128d6b1ccdec7510bfce213dc92a840be0d20e2a62b26bcd  982074816 bytes\r\ntensors    963/963 identical\r\nmetadata   31/31 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]
+[96.522702, "o", "RESULT: whole file matches\r\n"]
+[105.031419, "o", "== Convert mmproj-embeddinggemma-2-Q8_0.gguf (no network, original mounted read-only)\r\n"]
+[134.689866, "o", "published  0531309472a6bc6f4b146c3736eee7795ec9db1903c25490d3c937490cef6dd8  554821056 bytes\r\nrebuilt    0531309472a6bc6f4b146c3736eee7795ec9db1903c25490d3c937490cef6dd8  554821056 bytes\r\ntensors    963/963 identical\r\nmetadata   31/31 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]
+[134.694843, "o", "RESULT: whole file matches\r\n"]

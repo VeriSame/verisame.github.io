@@ -1,0 +1,6 @@
+published  2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135  309855456 bytes
+rebuilt    2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135  309855456 bytes
+tensors    413/413 identical
+metadata   46/46 identical
+layout     identical
+RESULT     MATCH, whole file

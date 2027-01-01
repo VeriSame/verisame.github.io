@@ -23,3 +23,6 @@
 - title: "Qwen3-ASR-1.7B: rebuilt from its published inputs"
   url: "results/2026-12-31-qwen3-asr-1.7b/"
   text: "31 December 2026. 1 of 1 file matched byte for byte. Language file only, not the audio part."
+- title: "embeddinggemma-2: rebuilt from its published inputs"
+  url: "results/2027-01-01-embeddinggemma-2/"
+  text: "1 January 2027. All 4 files matched byte for byte, starting from Google's original model."
