@@ -1,0 +1,10 @@
+{%- comment -%} The result of one or more files. Anything that is not a whole-file match must be visible here. Give it "files". {%- endcomment -%}
+{%- assign n = include.files | size -%}
+{%- assign good = include.files | where: "result", "matched" | size -%}
+{%- assign waiting = include.files | where: "review", "awaiting" | size -%}
+{%- assign one = include.files | first -%}
+{%- if good == n -%}<strong class="ok">{% if n == 1 %}Matched{% else %}{{ good }} of {{ n }} matched{% endif %}</strong>
+{%- elsif n > 1 -%}<strong class="bad">{{ good }} of {{ n }} matched</strong>
+{%- elsif one.result == "tensors" -%}<strong class="bad">Not a full match</strong>
+{%- else -%}<strong class="bad">Different</strong>{%- endif -%}
+{%- if waiting > 0 %} <span class="waiting">{% if n > 1 %}{{ waiting }} awaiting review{% else %}Awaiting review{% endif %}</span>{% endif -%}

@@ -1,6 +1,7 @@
 # One entry per checked file. Add new ones at the end; the home page shows the newest first. "chart" names a file in _data/tensors/.
 # result: matched (whole file), tensors (only the tensors match) or different.
 - model: Qwen3.5-0.8B
+  family: qwen
   type: Q8_0
   publisher: bartowski
   size: 0.84 GB
@@ -19,6 +20,7 @@
   disclosed: llama.cpp version, full-precision file, calibration file
   not_disclosed: Per-tensor types, folder path
 - model: Qwen3.5-0.8B
+  family: qwen
   type: Q4_K_M
   publisher: bartowski
   size: 0.58 GB
@@ -37,6 +39,7 @@
   disclosed: llama.cpp version, full-precision file, calibration file
   not_disclosed: Per-tensor types, folder path
 - model: LFM2.5-1.2B-Instruct
+  family: lfm
   type: Q8_0
   publisher: bartowski
   size: 1.25 GB
@@ -56,6 +59,7 @@
   not_disclosed: Folder path
   not_needed: per-tensor types
 - model: LFM2.5-1.2B-Instruct
+  family: lfm
   type: Q4_K_M
   publisher: bartowski
   size: 0.73 GB
@@ -75,6 +79,7 @@
   not_disclosed: Folder path
   not_needed: per-tensor types
 - model: "NVIDIA-Nemotron-3.5-Bolt-E4B"
+  family: nemotron
   type: "Q4_K_M"
   publisher: "bartowski"
   size: "5.16 GB"
@@ -91,6 +96,7 @@
   disclosed: "llama.cpp version, full-precision file, calibration file, per-tensor types"
   not_disclosed: "Folder path"
 - model: "gemma-3-1b-it"
+  family: gemma
   type: "Q4_K_M"
   publisher: "ggml-org"
   size: "0.81 GB"
@@ -108,6 +114,7 @@
   not_disclosed: "llama.cpp version (I used b7610)"
   not_needed: "per-tensor types"
 - model: "tinyasr-en-ru-uk"
+  family: tinyasr
   type: "q4_0"
   publisher: "amx-community"
   size: "0.04 GB"
@@ -124,6 +131,7 @@
   disclosed: "Telegram's file and revision, voice detector, input hashes, conversion script"
   not_disclosed: "Python and package versions (I chose them)"
 - model: "Qwen3VL-2B-Instruct"
+  family: qwen
   type: "Q4_K_M"
   publisher: "Qwen"
   size: "1.11 GB"
@@ -141,6 +149,7 @@
   not_disclosed: "llama.cpp version (I used b7610)"
   not_needed: "per-tensor types"
 - model: "Qwen3-ASR-1.7B"
+  family: qwen
   type: "Q8_0"
   publisher: "ggml-org"
   size: "2.17 GB"
@@ -157,6 +166,7 @@
   disclosed: "Full-precision file, original model revision, llama.cpp commit, compiler version, build script, commands"
   not_disclosed: "Nothing we needed for this step"
 - model: "embeddinggemma-2"
+  family: gemma
   type: "Q8_0"
   publisher: "ggml-org"
   size: "0.31 GB"
@@ -175,3 +185,54 @@
   not_disclosed: "Nothing we needed for this step"
   not_needed: "per-tensor types"
   original_details: "results/2027-01-01-embeddinggemma-2/"
+- model: "embeddinggemma-2"
+  family: gemma
+  type: "BF16"
+  publisher: "ggml-org"
+  size: "0.56 GB"
+  tensors: 413
+  tensors_same: 413
+  chart: "embeddinggemma-2-bf16"
+  result: "matched"
+  url: "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/blob/6ea3e3a309d12a4779cfda98b8c19800d2d5da71/embeddinggemma-2-BF16.gguf"
+  sha256: "68bae29d62fb8c7d23e98d21fd4662753ddd636e6b62b8a70dfe059a9844f216"
+  rebuilt: "1 Jan 2027"
+  rebuilt_details: "results/2027-01-01-embeddinggemma-2/"
+  original: "matched"
+  original_text: "We made this file straight from the original model"
+  disclosed: "Original model revision, llama.cpp commit, commands, main Python packages"
+  not_disclosed: "Exact version of some Python packages, such as PyTorch"
+- model: "embeddinggemma-2"
+  family: gemma
+  type: "mmproj BF16"
+  publisher: "ggml-org"
+  size: "0.98 GB"
+  tensors: 963
+  tensors_same: 963
+  chart: "embeddinggemma-2-mmproj-bf16"
+  result: "matched"
+  url: "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/blob/6ea3e3a309d12a4779cfda98b8c19800d2d5da71/mmproj-embeddinggemma-2-BF16.gguf"
+  sha256: "cc8d7eb30a9984c5128d6b1ccdec7510bfce213dc92a840be0d20e2a62b26bcd"
+  rebuilt: "1 Jan 2027"
+  rebuilt_details: "results/2027-01-01-embeddinggemma-2/"
+  original: "matched"
+  original_text: "We made this file straight from the original model"
+  disclosed: "Original model revision, llama.cpp commit, commands, main Python packages"
+  not_disclosed: "Exact version of some Python packages, such as PyTorch"
+- model: "embeddinggemma-2"
+  family: gemma
+  type: "mmproj Q8_0"
+  publisher: "ggml-org"
+  size: "0.55 GB"
+  tensors: 963
+  tensors_same: 963
+  chart: "embeddinggemma-2-mmproj-q8-0"
+  result: "matched"
+  url: "https://huggingface.co/ggml-org/embeddinggemma-2-GGUF/blob/6ea3e3a309d12a4779cfda98b8c19800d2d5da71/mmproj-embeddinggemma-2-Q8_0.gguf"
+  sha256: "0531309472a6bc6f4b146c3736eee7795ec9db1903c25490d3c937490cef6dd8"
+  rebuilt: "1 Jan 2027"
+  rebuilt_details: "results/2027-01-01-embeddinggemma-2/"
+  original: "matched"
+  original_text: "We made this file straight from the original model"
+  disclosed: "Original model revision, llama.cpp commit, commands, main Python packages"
+  not_disclosed: "Exact version of some Python packages, such as PyTorch"

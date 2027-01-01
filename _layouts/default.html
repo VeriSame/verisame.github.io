@@ -18,6 +18,11 @@
     <div class="page my-5 markdown-body">
       {{ content }}
 
+      {% comment %} On a result page, link back to the families it belongs to. {% endcomment %}
+      {% assign here = page.url | remove_first: "/" %}{% assign mine = "" | split: "" %}
+      {% for f in site.data.files %}{% if here != "" %}{% if f.rebuilt_details == here or f.original_details == here %}{% assign mine = mine | push: f.family %}{% endif %}{% endif %}{% endfor %}{% assign mine = mine | uniq %}
+      {% if mine.size > 0 %}<p class="families"><strong>Model family:</strong> {% for name in mine %}{% assign family = site.families | where: "slug", name | first %}<a href="{{ family.url | relative_url }}">{{ family.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+
       {% if site.github.private != true and site.github.license %}
       <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
         This site is open source. {% github_edit_link "Improve this page" %}.

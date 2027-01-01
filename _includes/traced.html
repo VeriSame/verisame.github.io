@@ -1,0 +1,9 @@
+{%- comment -%} How many of these files were traced to the original model. Give it "files". {%- endcomment -%}
+{%- assign a = include.files | where: "original", "matched" | size -%}
+{%- assign b = include.files | where: "original", "rounding" | size -%}
+{%- assign c = include.files | where: "original", "unchecked" | size -%}
+{%- assign d = include.files | where: "original", "different" | size -%}
+{%- assign n = include.files | size -%}
+Traced to the original: {% if a == n %}same file{% elsif b == n %}rounding differences only{% elsif c == n %}not checked{% elsif d == n %}different{% else -%}
+{%- capture t %}{% if a > 0 %}, {{ a }} same file{% endif %}{% if b > 0 %}, {{ b }} rounding differences only{% endif %}{% if d > 0 %}, {{ d }} different{% endif %}{% if c > 0 %}, {{ c }} not checked{% endif %}{% endcapture -%}
+{{ t | remove_first: ", " }}{% endif -%}

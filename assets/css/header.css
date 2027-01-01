@@ -13,6 +13,8 @@
   --orange-text: #b13f00;
   --muted: #52628a;
   --tint: #eaf3f8;
+  --navy-light: #1d3566;
+  --pale: #cdd7ee;
 }
 .top *, .wrap { box-sizing: border-box; }
 .wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }

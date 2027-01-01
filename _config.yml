@@ -1,2 +1,10 @@
 title: VeriSame
 exclude: [tools]
+# One page for each model family, at /models/NAME/. Its files are the entries in _data/files.yml with that family.
+collections:
+  families:
+    output: true
+    permalink: /models/:name/
+defaults:
+  - scope: {path: "", type: families}
+    values: {layout: family}

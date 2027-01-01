@@ -1,0 +1,39 @@
+---
+layout: home
+---
+{% assign files = site.data.files | where: "family", page.slug | reverse %}{% assign good = files | where: "result", "matched" %}{% assign models = files | map: "model" | uniq %}
+<section class="wrap intro">
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.about }} We rebuilt {{ files.size }} {% if files.size == 1 %}file{% else %}files{% endif %}{% if models.size > 1 %} from {{ models.size }} of its models{% endif %}, and {% if good.size == files.size %}{% if files.size == 1 %}it{% else %}{% if files.size == 2 %}both{% else %}all {{ files.size }}{% endif %}{% endif %} came out the same, byte for byte.{% elsif good.size == 0 %}{% if files.size == 1 %}it did not come{% else %}none came{% endif %} out the same, byte for byte.{% else %}{{ good.size }} came out the same, byte for byte.{% endif %}{% if page.more %} {{ page.more }}{% endif %}</p>
+</section>
+<section class="wall" aria-labelledby="files-title">
+<div class="wrap">
+<h2 id="files-title">Files checked</h2>
+<p>Each bar is one tensor, a block of the model’s numbers. The published file points up in white and our rebuild points down in blue. When they mirror each other, the files match. A tensor that came out different is orange.</p>
+</div>
+{% for f in files %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}{% assign m = site.data.models[f.model] %}{% assign only = files | where: "sha256", f.sha256 %}
+<details id="{{ f.chart }}">
+<summary>
+<span class="wrap row"><span class="who"><b>{{ m.title | default: f.model }}</b> <span>{{ f.type }}</span></span><span class="what">{{ m.about }}<br>{% include traced.html files=only %}</span><span class="result">{% include verdict.html files=only %}</span></span>
+<span class="wrap print">{% include {{ chart }} %}</span>
+</summary>
+<div class="wrap more">
+<p><a class="go" href="{{ f.rebuilt_details | relative_url }}">Read the full verification</a></p>
+<dl>
+<div><dt>Published by</dt><dd><a href="{{ f.url }}">{{ f.publisher }}</a>, {{ f.size }}</dd></div>
+<div><dt>Rebuilt</dt><dd>{{ f.rebuilt }}, {{ f.tensors_same }} of {{ f.tensors }} tensors the same</dd></div>
+<div><dt>Traced to the original model</dt><dd>{{ f.original_text }}{% if f.original_date %}, {{ f.original_date }}{% endif %}{% if f.original_details %} (<a href="{{ f.original_details | relative_url }}">see the check</a>){% endif %}</dd></div>
+<div><dt>What the publisher discloses</dt><dd>{{ f.disclosed }}</dd></div>
+<div><dt>Not disclosed by the publisher</dt><dd>{{ f.not_disclosed }}{% if f.not_needed %} ({{ f.not_needed }} were not needed){% endif %}</dd></div>
+{% if f.other_differences %}<div><dt>Also different</dt><dd>{{ f.other_differences | escape }}</dd></div>{% endif %}
+</dl>
+{% if f.result == "matched" %}<p class="sha">SHA-256 of both files: {{ f.sha256 }}</p>
+{% else %}<p class="sha">SHA-256 of the published file: {{ f.sha256 }}</p><p class="sha">SHA-256 of our rebuild: {{ f.rebuilt_sha256 }}</p>{% endif %}
+</div>
+</details>
+{% endfor %}
+</section>
+<section class="wrap after">
+<p>A match does not show that a model is safe. <a href="{{ '/methodology' | relative_url }}">How we check, and what a result means</a></p>
+<p><a href="{{ '/#files' | relative_url }}">See every model family</a></p>
+</section>

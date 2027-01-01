@@ -18,36 +18,17 @@ description: Independent checks that AI model files can be rebuilt from their pu
 </div>
 </section>
 
-<section class="wrap files" id="files" aria-labelledby="files-title">
-<h2 id="files-title">Files checked</h2>
-{% assign publishers = site.data.files | map: "publisher" | uniq %}{% assign words = "Zero,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten" | split: "," %}{% assign n = site.data.files.size %}
-<p>{% if n <= 10 %}{{ words[n] }}{% else %}{{ n }}{% endif %} files so far, {% if publishers.size == 1 %}all from one publisher{% else %}from {{ publishers.size }} publishers{% endif %}. Each check is answered for that file only. Bar height shows tensor size on a compressed scale, and the tallest bar in each chart is cut short.</p>
-{% for f in site.data.files reversed %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}
-<article>
-<div class="name">
-<h3><a href="{{ f.url }}">{{ f.model }} <span>{{ f.type }}</span></a></h3>
-<p>{{ f.publisher }}, {{ f.size }}</p>
+<section class="wall" id="files" aria-labelledby="files-title">
+<div class="wrap">
+<h2 id="files-title">Models checked</h2>
+{% assign newest = site.data.files | reverse %}{% assign names = newest | map: "family" | uniq %}{% assign publishers = newest | map: "publisher" | uniq %}
+<p>{{ newest.size }} files from {{ names.size }} model families, put online by {{ publishers.size }} publishers. Each strip shows every file we checked in that family, side by side. Open one to see its files. Bar height shows tensor size on a compressed scale, and the tallest bar in each chart is cut short.</p>
 </div>
-<div class="picture">
-{% include {{ chart }} %}
-{% if f.result == "matched" %}<p class="hash">Both files have SHA-256 <span>{{ f.sha256 }}</span></p>
-{% else %}<p class="hash">Published file: SHA-256 <span>{{ f.sha256 }}</span></p>
-<p class="hash">Our rebuild: SHA-256 <span>{{ f.rebuilt_sha256 }}</span></p>
-{% if f.other_differences %}<p class="hash">Also different: {{ f.other_differences | escape }}</p>{% endif %}{% endif %}
-</div>
-<div class="verdict">
-{% if f.result == "matched" %}<p class="matched">Matched</p>
-<p>byte for byte, {% elsif f.result == "tensors" %}<p class="differs">Not a full match</p>
-<p>the tensors match but the file differs, {% else %}<p class="differs">Different</p>
-<p>{% endif %}{{ f.tensors_same }} of {{ f.tensors }} tensors{% unless f.result == "matched" %} the same{% endunless %}, {{ f.rebuilt }} (<a href="{{ f.rebuilt_details }}">details</a>)</p>
-{% if f.review == "awaiting" %}<p class="review">Awaiting review</p>{% endif %}
-</div>
-<dl>
-<div><dt>Traced to the original model</dt><dd><strong class="{{ f.original }}">{{ f.original_text }}</strong>{% if f.original_date %}, {{ f.original_date }}{% endif %}{% if f.original_details %} (<a href="{{ f.original_details }}">details</a>){% endif %}</dd></div>
-<div><dt>What the publisher discloses</dt><dd>{{ f.disclosed }}</dd></div>
-<div><dt>Not disclosed by the publisher</dt><dd>{{ f.not_disclosed }}{% if f.not_needed %} <span class="aside">({{ f.not_needed }} were not needed)</span>{% endif %}</dd></div>
-</dl>
-</article>
+{% for name in names %}{% assign files = newest | where: "family", name %}{% assign family = site.families | where: "slug", name | first %}{% assign models = files | map: "model" | uniq %}
+<a class="strip" href="{{ family.url | relative_url }}">
+<span class="wrap row"><span class="who"><b>{{ family.title }}</b> <span>by {{ family.maker }}</span></span><span class="what">{{ models.size }} model{% if models.size > 1 %}s{% endif %}, {{ files.size }} file{% if files.size > 1 %}s{% endif %}<br>{% include traced.html files=files %}</span><span class="result">{% include verdict.html files=files %}</span></span>
+<span class="wrap print many">{% for f in files %}{% assign chart = 'charts/' | append: f.chart | append: '.svg' %}<span style="flex:{{ f.tensors }}">{% include {{ chart }} %}</span>{% endfor %}</span>
+</a>
 {% endfor %}
 </section>
 

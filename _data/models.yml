@@ -1,0 +1,9 @@
+# The readable name of each model in files.yml, and what it does. The key is the "model" in files.yml.
+Qwen3.5-0.8B: {title: "Qwen3.5 0.8B", about: "A small chat model"}
+Qwen3VL-2B-Instruct: {title: "Qwen3-VL 2B", about: "Reads pictures as well as text"}
+Qwen3-ASR-1.7B: {title: "Qwen3-ASR 1.7B", about: "Turns speech into text"}
+LFM2.5-1.2B-Instruct: {title: "LFM2.5 1.2B", about: "A small chat model"}
+NVIDIA-Nemotron-3.5-Bolt-E4B: {title: "Nemotron 3.5 Bolt E4B", about: "A chat model"}
+gemma-3-1b-it: {title: "Gemma 3 1B", about: "A small chat model"}
+embeddinggemma-2: {title: "EmbeddingGemma 2", about: "Finds text, images and sound with similar meaning"}
+tinyasr-en-ru-uk: {title: "TinyASR", about: "Turns English, Russian and Ukrainian speech into text"}
