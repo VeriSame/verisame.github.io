@@ -32,7 +32,7 @@
   .wrap { width: calc(100% - 2.25rem); }
   .top { padding-top: 1rem; }
   .logo img { width: 230px; margin-left: -14px; }
-  .top nav { gap: 1.5rem; }
+  .top nav { flex-wrap: wrap; gap: 0 1.5rem; }
 }
 
 /* Text pages: same left edge as the logo, at a readable width. */
