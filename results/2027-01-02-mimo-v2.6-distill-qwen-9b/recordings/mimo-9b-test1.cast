@@ -1,0 +1,4 @@
+{"version": 2, "width": 101, "height": 53, "timestamp": 1798874385, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[168.617104, "o", "changed one bit in tensor output.weight, at file byte 428142112\r\n"]
+[312.461825, "o", "published  4bca6f18c73f72270c7a20c2ea2bea581de8246e318714277120369d34048c81  5841049120 bytes\r\nrebuilt    efb2c1e83e069310406b2f5587d9509b7cd7c549171df59c5c0d9b30647cba04  5841049120 bytes\r\ntensors    426/427 identical\r\n  DIFFERS  output.weight: sha256\r\nmetadata   46/46 identical\r\nlayout     identical\r\nRESULT     NO MATCH\r\n"]
+[312.507146, "o", "Q4_K_M: TEST PASSED, the change was noticed\r\n"]

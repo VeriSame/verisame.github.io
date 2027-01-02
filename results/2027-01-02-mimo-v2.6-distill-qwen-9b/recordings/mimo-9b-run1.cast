@@ -1,0 +1,3 @@
+{"version": 2, "width": 101, "height": 53, "timestamp": 1798873111, "idle_time_limit": 2.0, "env": {"SHELL": "/bin/bash", "TERM": "xterm-256color"}}
+[79.104356, "o", "== run1 Q4_K_M: rebuilding (recipe)\r\n"]
+[714.180937, "o", "published  4bca6f18c73f72270c7a20c2ea2bea581de8246e318714277120369d34048c81  5841049120 bytes\r\nrebuilt    4bca6f18c73f72270c7a20c2ea2bea581de8246e318714277120369d34048c81  5841049120 bytes\r\ntensors    427/427 identical\r\nmetadata   46/46 identical\r\nlayout     identical\r\nRESULT     MATCH, whole file\r\n"]

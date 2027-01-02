@@ -26,3 +26,6 @@
 - title: "embeddinggemma-2: rebuilt from its published inputs"
   url: "results/2027-01-01-embeddinggemma-2/"
   text: "1 January 2027. All 4 files matched byte for byte, starting from Google's original model."
+- title: "MiMo-V2.6-Distill-Qwen-9B: rebuilt from its published inputs"
+  url: "results/2027-01-02-mimo-v2.6-distill-qwen-9b/"
+  text: "2 January 2027. 1 of 1 file matched byte for byte."
