@@ -93,7 +93,7 @@ If a check stops with an error, it gives no result.
 
 A difference is not proof of tampering. A different tool version, a missing setting or another type of processor can also cause one.
 
-We look for the cause and contact the publisher privately before we publish a mismatch. We then list what differs and mark the result **Awaiting review** until someone outside VeriSame has reviewed it.
+We look for the cause and contact the publisher, privately or in a public issue, before we publish a result page for a mismatch. We then list what differs and mark the result **Awaiting review** until someone outside VeriSame has reviewed it.
 
 ## What a match does not show
 
